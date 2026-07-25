@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>My Books</title></head>
+<body>
+    <h2>My Borrowed Books</h2>
+    <ul>
+        {% for book in borrowed %}
+            <li>
+                <strong>{{ book.title }}</strong> by {{ book.author }}
+                — <a href="/return/{{ book.record_id }}">Return</a>
+            </li>
+        {% endfor %}
+    </ul>
+    {% if not borrowed %}
+        <p>You have no borrowed books.</p>
+    {% endif %}
+    <a href="/dashboard">Back to Dashboard</a>
+</body>
+</html>

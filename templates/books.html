@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>All Books</title></head>
+<body>
+    <h2>Library Books</h2>
+    <ul>
+        {% for book in books %}
+            <li>
+                <strong>{{ book.title }}</strong> by {{ book.author }}
+                — {{ book.available_copies }}/{{ book.total_copies }} available
+                {% if current_user.is_authenticated and book.available_copies > 0 %}
+                    <a href="/borrow/{{ book.id }}">Borrow</a>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+    <a href="/dashboard">Back to Dashboard</a>
+</body>
+</html>
